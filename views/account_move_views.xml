@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025 Maik Derstappen (https://derico.de)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.l10n_de_invoice_labor_cost</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <!-- §35a toggle in Other Info tab -->
+            <xpath
+                expr="//page[@id='other_tab']//group[@name='sale_info_group']"
+                position="inside"
+            >
+                <field name="l10n_de_show_labor_cost" />
+            </xpath>
+
+            <!-- Labor cost summary near totals -->
+            <xpath
+                expr="//field[@name='amount_residual']"
+                position="after"
+            >
+                <field
+                    name="l10n_de_labor_cost_net"
+                    invisible="not l10n_de_show_labor_cost or l10n_de_labor_cost_gross == 0"
+                />
+                <field
+                    name="l10n_de_labor_cost_tax"
+                    invisible="not l10n_de_show_labor_cost or l10n_de_labor_cost_gross == 0"
+                />
+                <field
+                    name="l10n_de_labor_cost_gross"
+                    class="oe_subtotal_footer_separator"
+                    invisible="not l10n_de_show_labor_cost or l10n_de_labor_cost_gross == 0"
+                />
+            </xpath>
+
+            <!-- Optional labor cost columns on invoice lines -->
+            <xpath
+                expr="//field[@name='invoice_line_ids']//list//field[@name='price_total']"
+                position="after"
+            >
+                <field name="l10n_de_labor_cost_pct" string="Labor %" optional="hide" />
+                <field name="l10n_de_labor_cost_use_manual" string="Manual" optional="hide" />
+                <field
+                    name="l10n_de_labor_cost_manual"
+                    string="Labor Amt."
+                    optional="hide"
+                    invisible="not l10n_de_labor_cost_use_manual"
+                />
+                <field
+                    name="l10n_de_labor_cost_net"
+                    string="Labor Net"
+                    optional="hide"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
